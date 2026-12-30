@@ -1,0 +1,75 @@
+class Personagem:
+    def __init__(self,nome,vida,nivel,xp,forca,vida_max):
+        self.nome = nome
+        self.__vida = vida
+        self.nivel = nivel
+        self.xp = 0
+        self.forca = 0
+        self.__vida_max = vida
+
+
+    def receber_dano(self,dano):
+        if dano > self.__vida:
+            self.__vida = 0
+        else:
+            self.__vida = self.__vida - dano
+        print(f"{self.nome} recebeu {dano} de dano!")
+        print(f"Vida atual: {self.__vida}")
+
+
+    def curar(self,quant):
+        if quant+self.__vida > 100:
+            self.__vida = 100
+        else:    
+            self.__vida = self.__vida + quant
+        print(f"Vida atual: {self.__vida}")
+
+
+    def consultar_vida(self):
+        return self.__vida
+
+
+    def atacar(self,alvo,dano):
+        if alvo.esta_vivo():
+            if self.esta_vivo():
+                alvo.receber_dano(dano)
+                print(f"{self.nome} atacou {alvo.nome}")
+            else:
+                print(f"O personagem {self.nome} não pode mais atacar")
+        else:
+            print(f"O personagem {alvo.nome} ja esta morto")
+        
+
+    def esta_vivo(self):
+        return self.__vida > 0  
+
+
+    def ganhar_xp(self,quant):
+        if self.esta_vivo():
+            self.xp += quant
+            while self.xp >= 100:
+                self.subir_nivel()
+                self.xp -= 100     
+            print(f"Xp atual: {self.xp}")
+        else:
+            print(f"O personagem {self.nome} nao pode mais ganhar xp")
+
+
+    def subir_nivel(self):
+        self.nivel+=1
+        self.__vida_max +=10
+        self.forca += 5
+        self.__vida = self.__vida_max 
+            
+            
+personagem = Personagem("Arthur",100,5,0,0,100)
+personagem2 = Personagem("Lucas",100,8,0,0,100)
+print(f"Nome: {personagem.nome}")
+print(f"Vida: {personagem.consultar_vida()}")
+print(f"Nivel: {personagem.nivel}")
+#personagem.receber_dano(20)
+#personagem.curar(50)
+print(personagem.consultar_vida())
+personagem.atacar(personagem2,30)
+print(personagem.esta_vivo())
+personagem.ganhar_xp(220)
